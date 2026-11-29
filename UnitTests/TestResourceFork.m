@@ -106,8 +106,8 @@
 	NSLog(@"Non-release version low: %d", (version->numericVersion.nonRelRev >> 0) & 0xf);
 	NSLog(@"Non-release version: %d", ImpParseBCDByte(version->numericVersion.nonRelRev));
 	XCTAssertEqual(version->numericVersion.majorRev, 0x12);
-	XCTAssertEqual(version->numericVersion.minorRev, 0x3);
-	XCTAssertEqual(version->numericVersion.bugFixRev, 0x4);
+	XCTAssertEqual((UInt8)version->numericVersion.minorRev, 0x3);
+	XCTAssertEqual((UInt8)version->numericVersion.bugFixRev, 0x4);
 	XCTAssertEqual(version->numericVersion.stage, finalStage);
 	XCTAssertEqual(version->numericVersion.nonRelRev, 0x56);
 	NSLog(@"%@", [ImpDehydratedResourceFork versionStringForNumericVersion:&(version->numericVersion)]);
