@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6A78231F94998256037439E4 /* TestCatalogBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 81F5CE40587DDD82C1A24E86 /* TestCatalogBuilder.m */; };
+		9020F26FA2D2C46A615748E3 /* ImpHFSPlusDestinationVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 31108C7C2B9AEA0900C7D59B /* ImpHFSPlusDestinationVolume.m */; };
+		5C689F4D60463A064678BD68 /* ImpMutableBTreeFile.m in Sources */ = {isa = PBXBuildFile; fileRef = 3105F1C9294EE34B0062C6F8 /* ImpMutableBTreeFile.m */; };
+		B23DEEC08C55BAE7715059F9 /* ImpCatalogBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 31A1B58929B64FB000127C69 /* ImpCatalogBuilder.m */; settings = {COMPILER_FLAGS = "-DNS_BLOCK_ASSERTIONS=1"; }; };
+		33C235ED9A4841A07B27D888 /* ImpVirtualFileHandle.m in Sources */ = {isa = PBXBuildFile; fileRef = 31108C7F2B9AEE5300C7D59B /* ImpVirtualFileHandle.m */; };
+		449B78934273E66BA934E878 /* ImpHFSSourceVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 31108C792B9AC59700C7D59B /* ImpHFSSourceVolume.m */; };
+		C544E3FDC2BF7A353AFA336B /* ImpHFSPlusSourceVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 31108C822B9B978700C7D59B /* ImpHFSPlusSourceVolume.m */; };
 		3104E7152B9C328000C90670 /* ImpHFSArchiver.m in Sources */ = {isa = PBXBuildFile; fileRef = 3104E7142B9C328000C90670 /* ImpHFSArchiver.m */; };
 		3104E7182B9E2BF800C90670 /* ImpHydratedItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 3104E7172B9E2BF800C90670 /* ImpHydratedItem.m */; };
 		3105F1C3293FE8B30062C6F8 /* ImpHFSLister.m in Sources */ = {isa = PBXBuildFile; fileRef = 3105F1C2293FE8B30062C6F8 /* ImpHFSLister.m */; };
@@ -81,6 +88,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		81F5CE40587DDD82C1A24E86 /* TestCatalogBuilder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TestCatalogBuilder.m; sourceTree = "<group>"; };
 		3104E7132B9C328000C90670 /* ImpHFSArchiver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImpHFSArchiver.h; sourceTree = "<group>"; };
 		3104E7142B9C328000C90670 /* ImpHFSArchiver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ImpHFSArchiver.m; sourceTree = "<group>"; };
 		3104E7162B9E2BF800C90670 /* ImpHydratedItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImpHydratedItem.h; sourceTree = "<group>"; };
@@ -301,6 +309,7 @@
 				31CD6E7629CC36BB0076FEF8 /* TestData.r */,
 				31CD6E7729CC36D70076FEF8 /* TestResourceFork.m */,
 				31CD6E9429CD7CBA0076FEF8 /* TestCSVProducer.m */,
+				81F5CE40587DDD82C1A24E86 /* TestCatalogBuilder.m */,
 			);
 			path = UnitTests;
 			sourceTree = "<group>";
@@ -470,6 +479,13 @@
 				313662692B37742100931CF4 /* ImpSourceVolume+ConsistencyChecking.m in Sources */,
 				31F719C4293D4C5F0055EEA3 /* TestDangerouslyFastSubdata.m in Sources */,
 				31CD6E7829CC36D70076FEF8 /* TestResourceFork.m in Sources */,
+				C544E3FDC2BF7A353AFA336B /* ImpHFSPlusSourceVolume.m in Sources */,
+				449B78934273E66BA934E878 /* ImpHFSSourceVolume.m in Sources */,
+				33C235ED9A4841A07B27D888 /* ImpVirtualFileHandle.m in Sources */,
+				B23DEEC08C55BAE7715059F9 /* ImpCatalogBuilder.m in Sources */,
+				5C689F4D60463A064678BD68 /* ImpMutableBTreeFile.m in Sources */,
+				9020F26FA2D2C46A615748E3 /* ImpHFSPlusDestinationVolume.m in Sources */,
+				6A78231F94998256037439E4 /* TestCatalogBuilder.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -641,6 +657,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				GCC_PREFIX_HEADER = common/Prefix.h;
 				DEVELOPMENT_TEAM = "$(inherited)";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -656,6 +673,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				GCC_PREFIX_HEADER = common/Prefix.h;
 				DEVELOPMENT_TEAM = "$(inherited)";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;

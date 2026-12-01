@@ -437,7 +437,9 @@ static ImpBTreeVersion ImpGetCatalogKeyVersion(NSData *_Nonnull const keyData) {
 				[bottomRow addObject:thisMockNode];
 				++_numLiveNodes;
 
-				NSAssert([thisMockNode appendKey:kvp.key payload:kvp.value], @"Encountered catalog entry too big to fit in a catalog node: Key is %lu bytes, payload is %lu bytes, but maximal node capacity is %u bytes", kvp.key.length, kvp.value.length, nodeBodySize);
+				//The append must happen outside of NSAssert, since assertions are compiled out in Release builds.
+				bool const appended = [thisMockNode appendKey:kvp.key payload:kvp.value];
+				NSAssert(appended, @"Encountered catalog entry too big to fit in a catalog node: Key is %lu bytes, payload is %lu bytes, but maximal node capacity is %u bytes", kvp.key.length, kvp.value.length, nodeBodySize);
 			}
 		}
 
@@ -465,7 +467,9 @@ static ImpBTreeVersion ImpGetCatalogKeyVersion(NSData *_Nonnull const keyData) {
 					[upperRow addObject:indexNodeInProgress];
 					++_numLiveNodes;
 
-					NSAssert([indexNodeInProgress appendKey:keyData fromNode:node], @"Encountered catalog entry too big to fit in a catalog index node: Key is %lu bytes, payload is %lu bytes, but maximal node capacity is %u bytes (%u already used)", keyData.length, sizeof(u_int32_t), nodeBodySize, indexNodeInProgress.totalSizeOfAllRecords);
+					//The append must happen outside of NSAssert, since assertions are compiled out in Release builds.
+					bool const appended = [indexNodeInProgress appendKey:keyData fromNode:node];
+					NSAssert(appended, @"Encountered catalog entry too big to fit in a catalog index node: Key is %lu bytes, payload is %lu bytes, but maximal node capacity is %u bytes (%u already used)", keyData.length, sizeof(u_int32_t), nodeBodySize, indexNodeInProgress.totalSizeOfAllRecords);
 				}
 			}
 
